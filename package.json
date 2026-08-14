@@ -1,0 +1,25 @@
+{
+  "name": "retry-budget-ledger",
+  "version": "0.1.0",
+  "description": "Client side retry budget that does not refill itself from the failures it damps. Only work the dependency actually did opens the budget, and recovery runs on an explicit probe allowance.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": { "build": "tsc", "prepack": "npm run build", "test": "vitest run" },
+  "keywords": ["retry", "retry-budget", "resilience", "backoff", "outage", "token-bucket"],
+  "author": "Nick Raddon",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nradawg/retry-budget-ledger.git"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": { "@types/node": "^26.1.2", "typescript": "^5.5.0", "vitest": "^2.0.0" }
+}
