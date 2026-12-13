@@ -100,3 +100,6 @@ export { RetryBudgetError } from './errors.js';
 export type { RetryBudgetErrorCode } from './errors.js';
 
 export type { Tally } from './window.js';
+
+export { classifyAttempt, parseRetryAfter } from './classify.js';
+export type { AttemptClassification } from './classify.js';

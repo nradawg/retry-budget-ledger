@@ -41,6 +41,24 @@ async function attempt(request: Request): Promise<Outcome> {
 }
 ```
 
+## Feeding it real responses and errors
+
+`classifyAttempt` accepts what a call site actually has: a `fetch` Response, an error thrown by a provider SDK, a parsed Anthropic or OpenAI error body, a stream error event with no status, or a transport error. It returns the outcome plus the wait the server asked for.
+
+```ts
+import { classifyAttempt } from 'retry-budget-ledger';
+
+async function attempt(request: Request) {
+  try {
+    return classifyAttempt(await fetch(request));   // { outcome, status, retryAfterMs? }
+  } catch (error) {
+    return classifyAttempt(error);                  // abort is "canceled", transport errors are "failure"
+  }
+}
+```
+
+It differs from `classifyHttpStatus` in three ways: 529 and `overloaded_error` are `overloaded`, a 429 with `insufficient_quota` is `rejected` because waiting does not fix it, and `retry-after-ms` or `retry-after` is parsed into `retryAfterMs`. It never reads a Response body, and it throws on a value that says nothing about the attempt.
+
 ## The budget everybody writes first
 
 A token bucket. Credit `ratio` tokens on every completed request, debit one token per retry, permit a retry while tokens remain. About thirty lines, and correct under every condition except the one it was installed for.
